@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Perla Homes</title>
+
+<!-- Fonts and Icons -->
+ <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+
+<!-- Main CSS -->
+<link rel="stylesheet" href="main.css" />
+</head>
+<body>
+
+<!-- Overlay for sidebar -->
+<div id="overlay" class="overlay" onclick="closeSidebar()"></div>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+    <button class="close-btn" onclick="closeSidebar()">&times;</button>
+    <a href="check_in.html">Check-In</a>
+
+    <div class="dropdown">
+    <button class="dropdown-btn" onclick="toggleDropdown('wifiDropdown')">Wi-Fi Code</button>
+    <div id="wifiDropdown" class="dropdown-content">
+        <p><strong>Network:</strong> <span class="copyable-text" id="wifiNetwork">Lucero-Sueno</span>
+           <button class="copy-btn" onclick="copyText('wifiNetwork')">Copy</button>
+        </p>
+        <p><strong>Password:</strong> <span class="copyable-text" id="wifiPassword">Perla2024</span>
+           <button class="copy-btn" onclick="copyText('wifiPassword')">Copy</button>
+        </p>
+    </div>
+</div>
+
+<div class="dropdown">
+    <button class="dropdown-btn" onclick="toggleDropdown('codeDropdown')">Entrance Code</button>
+    <div id="codeDropdown" class="dropdown-content">
+        <p><strong>Code:</strong> <span class="copyable-text" id="entranceCode">6556</span>
+           
+        </p>
+    </div>
+</div>
+
+
+    <a href="https://maps.app.goo.gl/m9M85h1272odSm62A" target="_blank">Map</a>
+    <a href="https://messinia.mobi/el" target="_blank">Tourist Guide</a>
+    <a href="Taverns.html" target="_blank">Gastronomic Suggestions</a>
+    <a href="https://nauticholics.gr" target="_blank">Boat Cruises</a>
+    <a href="contacts.html">Contacts</a>
+</div>
+
+<!-- Sidebar open button -->
+<button class="open-btn" onclick="openSidebar()">☰ Menu</button>
+
+<!-- Language Selector -->
+<div id="google_translate_element"></div>
+
+<!-- Main Content -->
+<div class="content-container">
+    <img src="images/perla logo site.png" alt="Perla Homes Logo" id="logo" class="fade-in" />
+
+    <h1 translate="no" id="main-heading" class="fade-in">Welcome to <br>Sueno</h1>
+
+    <!-- Buttons -->
+    <div class="button-container">
+        <div class="button-item fade-in">
+            <button class="round-btn" onclick="window.location.href='check_in.html'">
+                <img src="images/check-in.png" alt="Check-In">
+            </button>
+            <span>Entry Instructions</span>
+        </div>
+
+    
+        <div class="button-item fade-in">
+            <button class="round-btn" onclick="showCodeBox()">
+                <img src="images/Master_lock.jpg" alt="Entrance Code">
+            </button>
+            <span>Entrance Code</span>
+        </div>
+
+        <div class="button-item fade-in">
+            <a href="https://maps.app.goo.gl/m9M85h1272odSm62A">
+                <img src="images/map.jpg" alt="Map" class="round-btn">
+                <span>Map</span>
+            </a>
+        </div>
+
+        <div class="button-item fade-in">
+            <a href="https://messinia.mobi/el">
+                <img src="images/optiki-tautotita_2.jpg" alt="Tourist Guide" class="round-btn">
+                <span>Local<br>Guide</span>
+            </a>
+        </div>
+
+       
+            <div class="button-item fade-in">
+                <button class="round-btn" onclick="window.location.href='Taverns.html'">
+                    <img src="images/Food_Foto.png" alt="Check-In">
+                </button>
+                <span>Gastronomic<br>Suggestions</span>
+            </div>
+    </div>
+</div>
+
+<!-- Popup Modals -->
+<div id="wifiCodeBox" class="popup-box">
+    <p><strong>Network:</strong>Lucero-Sueno</p>
+    <p><strong>Password:</strong>Perla2024</p>
+    <button onclick="hideWifiCodeBox()">EXIT</button>
+</div>
+
+<div id="codeBox" class="popup-box">
+    <p><strong>Entrance Code:</strong> 6556 </p>
+    <button onclick="hideCodeBox()">EXIT</button>
+</div>
+
+<!-- Footer -->
+<div class="footer fade-in">
+    <div class="social-media">
+        <a href="https://www.perlahomes.gr" target="_blank"><i class="fas fa-globe social-icon"></i></a>
+        <a href="https://www.facebook.com/PerlaHomesgr/" target="_blank"><i class="fab fa-facebook social-icon"></i></a>
+        <a href="https://www.instagram.com/perla.homes/?hl=el" target="_blank"><i class="fab fa-instagram social-icon"></i></a>
+    </div>
+    <p>&copy; 2025 Perla Homes. All rights reserved.</p>
+</div>
+
+<!-- Scripts -->
+<script>
+function openSidebar() {
+    document.getElementById("sidebar").style.width = "250px";
+    document.getElementById("overlay").style.display = "block";
+}
+function closeSidebar() {
+    document.getElementById("sidebar").style.width = "0";
+    document.getElementById("overlay").style.display = "none";
+}
+function toggleDropdown(id) {
+    const dropdown = document.getElementById(id);
+    dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+}
+function showWifiCodeBox() {
+    document.getElementById('wifiCodeBox').style.display = 'block';
+}
+function hideWifiCodeBox() {
+    document.getElementById('wifiCodeBox').style.display = 'none';
+}
+function showCodeBox() {
+    document.getElementById('codeBox').style.display = 'block';
+}
+function hideCodeBox() {
+    document.getElementById('codeBox').style.display = 'none';
+}
+function copyText(elementId) {
+    const text = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+        alert('Copied to clipboard: ' + text);
+    }).catch(err => {
+        console.error('Failed to copy: ', err);
+    });
+}
+// Google Translate
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,el,it,pt,ro,es,fr,ka,de,cs,hy,sq,ru',
+        layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+    }, 'google_translate_element');
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
+
+
+
